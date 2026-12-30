@@ -1,4 +1,4 @@
-# Company website: launch runbook
+# Provenix Cyber & AI website: launch runbook
 
 Static site with separate UAE (`/ae/`) and India (`/in/`) pages, a contact form backed by a
 Cloudflare Pages Function and a D1 database, and a GitHub Actions pipeline that checks every
@@ -51,8 +51,8 @@ GitHub (private repo) ──PR──▶ checks ──▶ preview URL (noindex)
 ```bash
 npm ci
 npx wrangler login
-npx wrangler pages project create halcyra-site --production-branch main
-npx wrangler d1 create halcyra-leads        # copy the database_id into wrangler.toml
+npx wrangler pages project create provenix-site --production-branch main
+npx wrangler d1 create provenix-leads        # copy the database_id into wrangler.toml
 ```
 
 1. **Turnstile:** Dashboard → Turnstile → Add widget, with your domain as the hostname.
@@ -61,9 +61,9 @@ npx wrangler d1 create halcyra-leads        # copy the database_id into wrangler
    *sending access* for that domain only.
 3. **Pages secrets** (stored encrypted by Cloudflare, never in git):
    ```bash
-   npx wrangler pages secret put TURNSTILE_SECRET --project-name halcyra-site
-   npx wrangler pages secret put IP_SALT          --project-name halcyra-site   # e.g. output of: openssl rand -hex 32
-   npx wrangler pages secret put RESEND_API_KEY   --project-name halcyra-site
+   npx wrangler pages secret put TURNSTILE_SECRET --project-name provenix-site
+   npx wrangler pages secret put IP_SALT          --project-name provenix-site   # e.g. output of: openssl rand -hex 32
+   npx wrangler pages secret put RESEND_API_KEY   --project-name provenix-site
    ```
    Set `NOTIFY_TO` and `NOTIFY_FROM` in `wrangler.toml`.
 4. **API token for GitHub:** Cloudflare → My Profile → API Tokens → Create custom token with only
@@ -105,21 +105,21 @@ git commit -am "Update packages" && git push -u origin update-packages
 ```
 Open a pull request, check the preview, merge. Nothing reaches production without passing checks.
 
-**Rollback:** Cloudflare dashboard → Pages → halcyra-site → Deployments → pick the last good one →
+**Rollback:** Cloudflare dashboard → Pages → provenix-site → Deployments → pick the last good one →
 *Rollback*. Takes seconds. Then `git revert` the bad commit so `main` matches.
 
 ## Working with leads
 
 ```bash
 # New leads
-npx wrangler d1 execute halcyra-leads --remote --command \
+npx wrangler d1 execute provenix-leads --remote --command \
   "SELECT datetime(created_at,'unixepoch') AS at, region, name, email, service FROM leads WHERE status='new' ORDER BY created_at DESC"
 
 # Mark one as contacted
-npx wrangler d1 execute halcyra-leads --remote --command "UPDATE leads SET status='contacted' WHERE id='<id>'"
+npx wrangler d1 execute provenix-leads --remote --command "UPDATE leads SET status='contacted' WHERE id='<id>'"
 
 # Monthly: delete enquiries older than 12 months that did not become clients (matches the privacy notice)
-npx wrangler d1 execute halcyra-leads --remote --command \
+npx wrangler d1 execute provenix-leads --remote --command \
   "DELETE FROM leads WHERE created_at < unixepoch('now','-12 months') AND status IN ('new','contacted','lost')"
 ```
 

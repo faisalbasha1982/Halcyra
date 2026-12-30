@@ -1,12 +1,12 @@
 {
-  "name": "halcyra-site",
+  "name": "provenix-site",
   "version": "1.0.0",
   "description": "Company website: static pages + contact API on Cloudflare Pages",
   "scripts": {
     "build": "node src/build.mjs",
     "validate": "html-validate \"dist/**/*.html\"",
     "dev": "npm run build && wrangler pages dev --port 8788",
-    "db:local": "wrangler d1 migrations apply halcyra-leads --local",
+    "db:local": "wrangler d1 migrations apply provenix-leads --local",
     "check:live": "node scripts/check-live.mjs"
   },
   "devDependencies": {

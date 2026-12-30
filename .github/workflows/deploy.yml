@@ -69,9 +69,9 @@ jobs:
           path: dist
       - name: Apply database migrations
         if: github.event_name == 'push'
-        run: npx wrangler d1 migrations apply halcyra-leads --remote
+        run: npx wrangler d1 migrations apply provenix-leads --remote
       - name: Deploy to Cloudflare Pages
-        run: npx wrangler pages deploy dist --project-name=halcyra-site --branch="$BRANCH" --commit-hash="$GITHUB_SHA"
+        run: npx wrangler pages deploy dist --project-name=provenix-site --branch="$BRANCH" --commit-hash="$GITHUB_SHA"
       - name: Check live security headers
         if: github.event_name == 'push' && vars.SITE_URL != ''
         run: node scripts/check-live.mjs "${{ vars.SITE_URL }}"

@@ -190,7 +190,7 @@ function regionPage(r) {
   <p class="full status" id="form-status" role="status"></p>
 </form>`, "contact"),
   ].join("\n");
-  return { body, title: `${r.title} | ${cfg.brand}`, description: r.description, lang: r.lang };
+  return { body, title: `${r.title} | ${cfg.shortBrand}`, description: r.description, lang: r.lang };
 }
 
 function homePage() {
@@ -208,7 +208,7 @@ ${card(regions.in, "Remote-first · INR", ["DPDP Act", "CERT-In", "RBI", "SEBI C
     sec("02", "How we use AI", agentsBlock(null)),
     sec("03", "Who you work with", aboutBlock, "about"),
   ].join("\n");
-  return { body, title: `${cfg.brand} | Penetration testing, ISO 27001 & AI governance`, description: "VAPT, ISO 27001 and ISO 42001 readiness, GRC and AI governance for organisations in the UAE and India." };
+  return { body, title: `${cfg.shortBrand} | Penetration testing, ISO 27001 & AI governance`, description: "VAPT, ISO 27001 and ISO 42001 readiness, GRC and AI governance for organisations in the UAE and India." };
 }
 
 function privacyPage() {
@@ -227,7 +227,7 @@ function privacyPage() {
 <h2>Contact</h2>
 <p>${esc(cfg.legalName)}, [registered address]. ${esc(cfg.contactEmail)}</p>
 </div>`);
-  return { body, title: `Privacy notice | ${cfg.brand}`, description: `How ${cfg.brand} handles the personal data you send through this website.` };
+  return { body, title: `Privacy notice | ${cfg.shortBrand}`, description: `How ${cfg.brand} handles the personal data you send through this website.` };
 }
 
 async function main() {
@@ -243,7 +243,7 @@ async function main() {
     ["/privacy/", "privacy/index.html", { ...privacyPage() }],
   ];
   for (const [path, file, p] of pages) await write(file, layout({ path, css, js, ...p }));
-  await write("404.html", layout({ path: "/404", css, js, noindex: true, title: `Page not found | ${cfg.brand}`, description: "Page not found",
+  await write("404.html", layout({ path: "/404", css, js, noindex: true, title: `Page not found | ${cfg.shortBrand}`, description: "Page not found",
     body: sec("404", "Not found", `<h1>That page does not exist.</h1><p class="lead">Pick your region to continue.</p><div class="actions"><a class="cta" href="/ae/">UAE</a><a class="cta ghost" href="/in/">India</a></div>`) }));
 
   const today = new Date().toISOString().slice(0, 10);

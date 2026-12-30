@@ -1,7 +1,8 @@
 // Edit these before launch. Everything else reads from here.
 export default {
-  brand: "Halcyra Security",          // working name: change once you pick the real one
-  legalName: "[Registered company name]",
+  brand: "Provenix Cyber & AI",
+  shortBrand: "Provenix",             // used in page titles, which must stay under 70 characters
+  legalName: "Provenix Cyber & AI FZE LLC",
   domain: "https://www.example.com",  // your real domain, no trailing slash
   contactEmail: "hello@example.com",  // shown on the site; must be a real mailbox
   securityEmail: "security@example.com", // for security.txt (vulnerability reports)
