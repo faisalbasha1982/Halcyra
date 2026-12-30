@@ -58,10 +58,10 @@ p{margin:0;max-width:65ch}
 @media (max-width:560px){.bar>.cta{display:none}}
 
 section{padding:56px 0;border-bottom:1px solid var(--rule)}
-.reg{display:grid;grid-template-columns:150px 1fr;gap:32px}
+.reg{display:grid;grid-template-columns:150px minmax(0,1fr);gap:32px}
 .reg>.id{color:var(--muted);padding-top:6px}
 .reg>.id b{display:block;color:var(--accent);font-weight:600}
-@media (max-width:760px){.reg{grid-template-columns:1fr;gap:10px}}
+@media (max-width:760px){.reg{grid-template-columns:minmax(0,1fr);gap:10px}}
 .stack{display:flex;flex-direction:column;gap:18px}
 .lead{font-size:1.15rem;color:var(--muted)}
 
@@ -141,9 +141,3 @@ textarea{min-height:110px;resize:vertical}
 .site-foot{padding:32px 0 48px;color:var(--muted);font-size:.88rem}
 .site-foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .site-foot nav{display:flex;gap:16px}
-
-/* Phones: the hero repeats this button, so drop it from the header to fit the brand name. */
-@media (max-width: 640px) {
-  .site-head .bar { padding-inline: 16px; gap: 10px; }
-  .site-head .cta { display: none; }
-}
